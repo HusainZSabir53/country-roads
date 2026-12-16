@@ -2,8 +2,47 @@
 
 Know when to leave for a long drive in India.
 
-Phase 1: for a drive, shows Google's predicted driving time on each alternative
-route at each departure time, plus distance and toll.
+## The problem
+
+Set a destination in Google Maps and you get two or three routes, each with a
+distance, a travel time and a toll. What you don't get is the trade-off:
+
+- One route has a ghat section that crawls in traffic.
+- Another is a 6-lane highway that costs ₹400 more in tolls.
+- Leave at 5:30 and the first route wins. Leave at 9:00 and it's the second.
+
+The travel time you see is for one departure time only. On a long drive,
+leaving an hour earlier or later can change both which route is best and how
+long the trip takes. Today you work that out by trying departure times one by
+one, or by asking around.
+
+## The idea
+
+A trip brief for long drives you plan ahead (Mumbai → Goa, Burhanpur → Nagpur),
+built on decisions rather than descriptions:
+
+- **Best time to leave:** predicted travel time on each route across a whole
+  morning, not just one departure.
+- **Toll vs time:** "this route costs ₹360 more and saves 35 minutes".
+- **Then drive with Google Maps:** open the chosen route there for navigation.
+
+Every number comes from Google Maps Platform data. Nothing is guessed or
+written by AI.
+
+## Plan
+
+1. **Departure-time script** (this repo, now): checks whether predicted times
+   change enough across a morning to be worth building on.
+2. **Hand-made briefs for 10 real trips:** keep going only if several people
+   change when or how they leave.
+3. **Mobile web app:** route cards, best departure, toll vs time, weather on
+   ghat sections, a WhatsApp share link.
+4. **Put it in front of real drivers.**
+
+## Phase 1: departure-time script
+
+For a drive, shows Google's predicted driving time on each alternative route at
+each departure time, plus distance and toll (FASTag prices).
 
 ```
 node brief.mjs "Burhanpur, Madhya Pradesh" "Nagpur, Maharashtra"
