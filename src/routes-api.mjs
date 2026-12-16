@@ -1,0 +1,38 @@
+const URL = 'https://routes.googleapis.com/directions/v2:computeRoutes'
+const FIELD_MASK = 'routes.description,routes.distanceMeters,routes.duration,routes.travelAdvisory.tollInfo'
+
+// tollInfo absent = no tolls expected; present without estimatedPrice = tolls, price unknown.
+function formatToll(tollInfo) {
+  if (!tollInfo) return 'none'
+  if (!tollInfo.estimatedPrice?.length) return 'yes (price unknown)'
+  const rupees = tollInfo.estimatedPrice.reduce((sum, p) => sum + Number(p.units ?? 0) + (p.nanos ?? 0) / 1e9, 0)
+  return `₹${Math.round(rupees)}`
+}
+
+export async function computeRoutes({ origin, destination, departure, apiKey, fetchFn = fetch }) {
+  const res = await fetchFn(URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey, 'X-Goog-FieldMask': FIELD_MASK },
+    body: JSON.stringify({
+      origin: { address: origin },
+      destination: { address: destination },
+      travelMode: 'DRIVE',
+      routingPreference: 'TRAFFIC_AWARE_OPTIMAL',
+      computeAlternativeRoutes: true,
+      departureTime: departure.toISOString(),
+      extraComputations: ['TOLLS'],
+      regionCode: 'IN',
+      languageCode: 'en-IN',
+    }),
+  })
+  const body = await res.json()
+  if (!res.ok) throw new Error(body.error?.message ?? 'Google request failed.')
+  if (!body.routes?.length) throw new Error('Google found no driving route between these places.')
+
+  return body.routes.map((r, i) => ({
+    name: r.description || `Route ${i + 1}`,
+    distanceKm: Math.round(r.distanceMeters / 100) / 10,
+    minutes: Math.round(parseInt(r.duration, 10) / 60),
+    toll: formatToll(r.travelAdvisory?.tollInfo),
+  }))
+}
