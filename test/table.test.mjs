@@ -32,6 +32,25 @@ test('unnamed routes group by distance within 3%, not by position label', () => 
   assert.equal(far.length, 2)
 })
 
+test('two roads with the same name stay separate rows, at one departure and across departures', () => {
+  const t = [at('05:00'), at('06:00')]
+  const groups = groupRoutes([
+    { time: t[0], routes: [route('NH753L', 340, 395, '₹400'), route('NH753L', 372, 380)] },
+    { time: t[1], routes: [route('NH753L', 372, 390), route('NH753L', 340, 410, '₹400')] },
+  ])
+  assert.equal(groups.length, 2)
+  const table = formatTable(groups, t)
+  assert.match(table, /NH753L\s+340\s+₹400\s+6h35\s+6h50/)
+  assert.match(table, /NH753L\s+372\s+none\s+6h20\s+6h30/)
+})
+
+test('an unnamed route does not overwrite a named road already filled at that departure', () => {
+  const t = [at('05:00')]
+  const groups = groupRoutes([{ time: t[0], routes: [route('NH53', 341, 395), route('Route 2', 345, 500)] }])
+  assert.equal(groups.length, 2)
+  assert.equal(groups[0].minutesByTime.get(t[0].getTime()), 395)
+})
+
 test('summary picks fastest cell and spread on that road', () => {
   const times = [at('05:00'), at('06:00'), at('07:00')]
   const groups = groupRoutes([

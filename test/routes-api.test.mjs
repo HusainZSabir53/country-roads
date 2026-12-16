@@ -53,6 +53,7 @@ test('maps routes and sends the right request', async () => {
   assert.deepEqual(body.origin, { address: 'Burhanpur' })
   assert.deepEqual(body.destination, { address: 'Nagpur' })
   assert.deepEqual(body.extraComputations, ['TOLLS'])
+  assert.deepEqual(body.routeModifiers, { tollPasses: ['IN_FASTAG'] })
   assert.equal(body.routingPreference, 'TRAFFIC_AWARE_OPTIMAL')
 })
 

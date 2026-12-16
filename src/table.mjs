@@ -2,16 +2,16 @@ import { formatIst } from './times.mjs'
 
 const UNNAMED = 'Route '
 
+// Google can give two different alternatives the same road name, so distance must match too.
 const sameRoad = (group, route) =>
-  route.name.startsWith(UNNAMED)
-    ? Math.abs(group.distanceKm - route.distanceKm) / group.distanceKm <= 0.03
-    : group.name === route.name
+  Math.abs(group.distanceKm - route.distanceKm) / group.distanceKm <= 0.03 &&
+  (route.name.startsWith(UNNAMED) || group.name === route.name)
 
 export function groupRoutes(runs) {
   const groups = []
   for (const { time, routes } of runs) {
     for (const route of routes) {
-      let group = groups.find((g) => sameRoad(g, route))
+      let group = groups.find((g) => !g.minutesByTime.has(time.getTime()) && sameRoad(g, route))
       if (!group) {
         group = { name: route.name, distanceKm: route.distanceKm, toll: route.toll, minutesByTime: new Map() }
         groups.push(group)

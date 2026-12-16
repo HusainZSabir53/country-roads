@@ -21,6 +21,8 @@ export async function computeRoutes({ origin, destination, departure, apiKey, fe
       computeAlternativeRoutes: true,
       departureTime: departure.toISOString(),
       extraComputations: ['TOLLS'],
+      // Without a pass Google returns cash prices, which India charges at 2x FASTag.
+      routeModifiers: { tollPasses: ['IN_FASTAG'] },
       regionCode: 'IN',
       languageCode: 'en-IN',
     }),
