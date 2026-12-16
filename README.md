@@ -72,3 +72,7 @@ Needs Node 22 or later. No installs.
 ```
 node --test
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
