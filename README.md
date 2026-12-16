@@ -1,4 +1,6 @@
-# route-brief
+# Country Roads
+
+Know when to leave for a long drive in India.
 
 Phase 1: for a drive, shows Google's predicted driving time on each alternative
 route at each departure time, plus distance and toll.
