@@ -1,6 +1,10 @@
-# Country Roads
+<p align="center">
+  <img src="assets/logo.svg" width="160" alt="Country Roads logo: a guitar whose neck is a road and whose headstock is a map pin">
+</p>
 
-Know when to leave for a long drive in India.
+<h1 align="center">Country Roads</h1>
+
+<p align="center">Know when to leave for a long drive in India.</p>
 
 ## The problem
 
