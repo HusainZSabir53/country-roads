@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { nextSaturday, departureTimes, formatIst } from '../src/times.mjs'
+import { nextSaturday, departureTimes, formatIst } from '../src/times.ts'
 
 test('nextSaturday from a Wednesday', () =>
   assert.equal(nextSaturday(new Date('2026-12-16T10:00:00+05:30')), '2026-12-19'))

@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { groupRoutes, formatTable, summary } from '../src/table.mjs'
+import { groupRoutes, formatTable, summary } from '../src/table.ts'
+import type { RouteResult } from '../src/routes-api.ts'
 
-const at = (hhmm) => new Date(`2026-12-19T${hhmm}:00+05:30`)
-const route = (name, distanceKm, minutes, toll = 'none') => ({ name, distanceKm, minutes, toll })
+const at = (hhmm: string): Date => new Date(`2026-12-19T${hhmm}:00+05:30`)
+const route = (name: string, distanceKm: number, minutes: number, toll = 'none'): RouteResult => ({ name, distanceKm, minutes, toll })
 
 test('groups the same road across times; missing cells become —', () => {
   const times = [at('05:00'), at('06:00')]

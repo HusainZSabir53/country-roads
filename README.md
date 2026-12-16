@@ -49,14 +49,15 @@ For a drive, shows Google's predicted driving time on each alternative route at
 each departure time, plus distance and toll (FASTag prices).
 
 ```
-node brief.mjs "Burhanpur, Madhya Pradesh" "Nagpur, Maharashtra"
-node brief.mjs "Mumbai" "Goa" --date 2026-12-27 --from 04:00 --to 10:00 --step 30
+node brief.ts "Burhanpur, Madhya Pradesh" "Nagpur, Maharashtra"
+node brief.ts "Mumbai" "Goa" --date 2026-12-27 --from 04:00 --to 10:00 --step 30
 ```
 
 Defaults: next Saturday, 05:00–11:00, every 60 minutes. Times are IST.
 Each departure time is one Google call (7 with the defaults).
 
-Needs Node 22 or later. No installs.
+Written in TypeScript. Needs Node 22.18 or later, which runs `.ts` files
+directly: no build step, and no installs to run it.
 
 ## Google key setup (once)
 
@@ -71,10 +72,11 @@ Needs Node 22 or later. No installs.
 7. Copy `.env.example` to `.env` and paste the key after `GOOGLE_MAPS_API_KEY=`.
    `.env` is git-ignored.
 
-## Tests
+## Tests and type checks
 
 ```
-node --test
+npm test
+npm install && npm run typecheck
 ```
 
 ## License

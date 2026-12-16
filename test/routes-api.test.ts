@@ -1,18 +1,20 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { computeRoutes } from '../src/routes-api.mjs'
+import { computeRoutes, type FetchFn } from '../src/routes-api.ts'
 
-const fakeFetch = (body, ok = true) => {
-  const calls = []
-  const fn = async (url, init) => {
-    calls.push({ url, init })
+type Call = { url: string; init: { method: string; headers: Record<string, string>; body: string } }
+
+const fakeFetch = (body: unknown, ok = true) => {
+  const calls: Call[] = []
+  const fn: FetchFn = async (url, init) => {
+    calls.push({ url, init: init as Call['init'] })
     return { ok, json: async () => body }
   }
   return { fn, calls }
 }
 
 const departure = new Date('2026-12-19T06:00:00+05:30')
-const args = (fetchFn) => ({ origin: 'Burhanpur', destination: 'Nagpur', departure, apiKey: 'KEY', fetchFn })
+const args = (fetchFn: FetchFn) => ({ origin: 'Burhanpur', destination: 'Nagpur', departure, apiKey: 'KEY', fetchFn })
 
 test('maps routes and sends the right request', async () => {
   const { fn, calls } = fakeFetch({

@@ -1,9 +1,9 @@
 import { parseArgs } from 'node:util'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { nextSaturday, departureTimes, formatIst } from './src/times.mjs'
-import { computeRoutes } from './src/routes-api.mjs'
-import { groupRoutes, formatTable, summary } from './src/table.mjs'
+import { nextSaturday, departureTimes, formatIst } from './src/times.ts'
+import { computeRoutes } from './src/routes-api.ts'
+import { groupRoutes, formatTable, summary } from './src/table.ts'
 
 const envFile = fileURLToPath(new URL('.env', import.meta.url))
 if (existsSync(envFile)) process.loadEnvFile(envFile)
@@ -20,7 +20,7 @@ const { values, positionals } = parseArgs({
 
 const [origin, destination] = positionals
 if (!origin || !destination) {
-  console.error('Usage: node brief.mjs "<from place>" "<to place>" [--date YYYY-MM-DD] [--from HH:MM] [--to HH:MM] [--step MIN]')
+  console.error('Usage: node brief.ts "<from place>" "<to place>" [--date YYYY-MM-DD] [--from HH:MM] [--to HH:MM] [--step MIN]')
   process.exit(1)
 }
 
@@ -45,7 +45,7 @@ try {
     runs.push({ time, routes: await computeRoutes({ origin, destination, departure: time, apiKey }) })
   }
 } catch (err) {
-  console.error(`Google said: ${err.message}`)
+  console.error(`Google said: ${(err as Error).message}`)
   process.exit(1)
 }
 
