@@ -79,6 +79,8 @@ npm test
 npm install && npm run typecheck
 ```
 
+Working on it with a coding agent? Start with [`AGENTS.md`](AGENTS.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
